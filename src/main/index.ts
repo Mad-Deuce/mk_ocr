@@ -1,4 +1,5 @@
 import { app, globalShortcut, ipcMain, screen } from 'electron'
+import { StepPartType } from '../shared/types'
 import {
   FONT,
   INTERVAL_MS,
@@ -6,12 +7,14 @@ import {
   SCAN_REGION_HEIGHT,
   SCAN_REGION_WIDTH
 } from './config'
+import Dictionary from './services/dict/dict.service'
 import { ExcelService } from './services/excel/excel.service'
 import { IOverlay, Overlay } from './services/overlay/Overlay.service'
 import { Recognizer } from './services/recognize/Recognizer.service'
 import { IRecognizer, RecognizeResult } from './services/recognize/Recognizer.types'
 import { Scanner } from './services/scan/Scanner.service'
 import { IScanner } from './services/scan/Scanner.types'
+import { InstallStep } from './services/step/step'
 import { SpecificationRecord } from './shared/types/excel.types'
 
 const properties = {
@@ -28,12 +31,16 @@ let overlay: IOverlay
 let isActivated = false
 let isConfirmed = false
 let recognizeResult: RecognizeResult
+const step: InstallStep = new InstallStep()
+let specificationRecord: SpecificationRecord | undefined
 
 let busy = false
 
 let intervalID: ReturnType<typeof setInterval>
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
+  await Dictionary.init()
+
   overlay = new Overlay()
   overlay.getInstance().hide()
 
@@ -51,14 +58,17 @@ async function main(): Promise<void> {
 
     overlay.placeOverlay(cursor.x, cursor.y)
 
-    const specificationRecord: SpecificationRecord | undefined = ExcelService.findRecordByPosition(
-      recognizeResult.text
-    )
+    specificationRecord = ExcelService.findRecordByPosition(recognizeResult.text)
+
+    // if (specificationRecord) {
+    //   step.addPart(specificationRecord)
+    // }
 
     overlay.sendResult({
       text: specificationRecord
-        ? `${recognizeResult.displayText}-${specificationRecord.name}`
+        ? `${recognizeResult.displayText}-${specificationRecord.name} --- ${step.toString()}`
         : recognizeResult.displayText,
+      // text: step.toString(),
       confidence: Math.round(recognizeResult.confidence * 100),
       count: recognizeResult.count,
       threshold: recognizeResult.threshold
@@ -121,19 +131,12 @@ ipcMain.handle('get-properties', () => {
   return properties
 })
 
-ipcMain.handle('add-part-handler', async () => {
+ipcMain.handle('add-part-handler', async (_, type: StepPartType) => {
   console.log('Called from renderer: add-part-handler')
-  return 'Result from main process'
-})
-ipcMain.handle('add-place-handler', async () => {
-  console.log('Called from renderer: add-place-handler')
-  return 'Result from main process'
-})
-ipcMain.handle('add-fastener-handler', async () => {
-  console.log('Called from renderer: add-fastener-handler')
-  return 'Result from main process'
-})
-ipcMain.handle('add-washer-handler', async () => {
-  console.log('Called from renderer: add-washer-handler')
+  console.log('type: ', type)
+  if (step && specificationRecord) {
+    step.addPart(specificationRecord, type)
+    console.log(step.toString())
+  }
   return 'Result from main process'
 })

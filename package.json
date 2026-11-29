@@ -25,6 +25,7 @@
     "@electron-toolkit/preload": "^3.0.2",
     "@electron-toolkit/utils": "^4.0.0",
     "@napi-rs/canvas": "^1.1.1",
+    "csv-parser": "^3.2.1",
     "node-screenshots": "^0.2.8",
     "winax": "^3.6.10"
   },
@@ -32,7 +33,7 @@
     "@electron-toolkit/eslint-config-prettier": "^3.0.1",
     "@electron-toolkit/eslint-config-ts": "^4.0.0",
     "@electron-toolkit/tsconfig": "^2.0.0",
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.4",
     "electron": "^44.7.2",
     "electron-builder": "^26.15.3",
     "electron-vite": "^6.0.0",

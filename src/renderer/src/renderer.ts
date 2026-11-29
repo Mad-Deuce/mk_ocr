@@ -1,5 +1,4 @@
-import { renderMenu } from './components/menu/menu'
-// import { renderSelector } from './components/template-selector/template-selector'
+import { StepPartType } from '../../shared/types'
 
 function init(): void {
   window.addEventListener('DOMContentLoaded', () => {
@@ -27,7 +26,7 @@ async function doAThing(): Promise<void> {
     meta.textContent = `${properties.FONT} · ${data.confidence}% · ${data.count} digit(s)`
   })
 
-  renderMenu()
+  // renderMenu()
   const menu: HTMLElement | null = document.getElementById('menu')
   window.api.onConfirm((isConfirmed) => {
     if (!menu) {
@@ -42,7 +41,8 @@ async function doAThing(): Promise<void> {
   })
 
   // renderSelector()
-  // const templateSelector: HTMLElement | null = document.getElementById('template-selector')
+  const addDevButton: HTMLElement | null = document.getElementById('btn-add-part')
+  addDevButton?.addEventListener('click', () => window.api.addPartHandler(StepPartType.Dev))
 
   window.api.onError((message) => {
     console.error('[RENDERER] OCR error:', message)

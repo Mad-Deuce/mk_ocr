@@ -1,4 +1,5 @@
 import { ElectronAPI } from '@electron-toolkit/preload'
+import { StepPartType } from '../main/services/step/step'
 import { RecognizeResult } from '../main/shared/types/types'
 
 declare global {
@@ -17,12 +18,10 @@ declare global {
         SCAN_REGION_WIDTH: number
         RECOGNIZE_THRESHOLD: number
         FONT: string
+        StepPartType: { StepPartType }
       }>
 
-      addPartHandler: () => void
-      addPlaceHandler: () => void
-      addFastenerHandler: () => void
-      addWasherHandler: () => void
+      addPartHandler: (type: StepPartType) => void
     }
   }
 }

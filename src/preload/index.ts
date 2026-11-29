@@ -40,10 +40,7 @@ const api = {
 
   getProperties: () => ipcRenderer.invoke('get-properties'),
 
-  addPartHandler: () => ipcRenderer.invoke('add-part-handler'),
-  addPlaceHandler: () => ipcRenderer.invoke('add-place-handler'),
-  addFastenerHandler: () => ipcRenderer.invoke('add-fastener-handler'),
-  addWasherHandler: () => ipcRenderer.invoke('add-washer-handler')
+  addPartHandler: () => ipcRenderer.invoke('add-part-handler')
 }
 
 contextBridge.exposeInMainWorld('api', api)
