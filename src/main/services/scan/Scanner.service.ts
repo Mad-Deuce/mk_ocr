@@ -1,5 +1,5 @@
 import { Monitor } from 'node-screenshots'
-import { SCAN_REGION_HEIGHT, SCAN_REGION_WIDTH } from '../../config'
+import { SCAN_REGION_HEIGHT, SCAN_REGION_WIDTH } from '../../../shared/config'
 import { Box, Cursor, IScanner, ScanResult } from './Scanner.types'
 
 export class Scanner implements IScanner {

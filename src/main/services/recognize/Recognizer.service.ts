@@ -1,5 +1,5 @@
 import { createCanvas } from '@napi-rs/canvas'
-import { FONT, GLYPH_H, GLYPH_W } from '../../config'
+import { FONT, GLYPH_H, GLYPH_W } from '../../../shared/config'
 import {
   Box,
   BoxWithPixels,
@@ -51,7 +51,6 @@ export class Recognizer {
       this.lastText = text
       this.stableCount = 0
     }
-
 
     // Require two consecutive identical readings to suppress transient noise.
     const displayText = this.stableCount >= 1 ? text || '—' : text ? `${text} ·` : '—'

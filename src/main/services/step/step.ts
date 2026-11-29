@@ -127,7 +127,7 @@ export class InstallStep implements IInstallStep {
       actionStr = actionStr.concat(', ', FIXATION)
     }
 
-    return actionStr
+    return actionStr.toUpperCase()
   }
 
   private partsToStr = (

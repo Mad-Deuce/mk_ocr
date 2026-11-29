@@ -1,3 +1,4 @@
+import { FONT, SCAN_REGION_HEIGHT, SCAN_REGION_WIDTH } from '../../shared/config'
 import { StepPartType } from '../../shared/types'
 
 function init(): void {
@@ -7,23 +8,22 @@ function init(): void {
 }
 
 async function doAThing(): Promise<void> {
-  const properties = await window.api.getProperties()
   const scanRegion: HTMLElement | null = document.getElementById('scan-region')
   if (scanRegion) {
-    scanRegion.style.width = properties.SCAN_REGION_WIDTH + 'px'
-    scanRegion.style.height = properties.SCAN_REGION_HEIGHT + 'px'
+    scanRegion.style.width = SCAN_REGION_WIDTH + 'px'
+    scanRegion.style.height = SCAN_REGION_HEIGHT + 'px'
   }
 
   const value: HTMLElement | null = document.getElementById('value')
   const meta: HTMLElement | null = document.getElementById('meta')
 
-  window.api.onResult((data) => {
+  window.api.onRecognizeResult((data) => {
     if (!value || !meta) {
       throw new Error('Renderer: value, meta render error')
     }
 
     value.textContent = data.text
-    meta.textContent = `${properties.FONT} · ${data.confidence}% · ${data.count} digit(s)`
+    meta.textContent = `${FONT} · ${data.confidence}% · ${data.count} digit(s)`
   })
 
   // renderMenu()
@@ -40,9 +40,7 @@ async function doAThing(): Promise<void> {
     }
   })
 
-  // renderSelector()
-  const addDevButton: HTMLElement | null = document.getElementById('btn-add-part')
-  addDevButton?.addEventListener('click', () => window.api.addPartHandler(StepPartType.Dev))
+  addListeners()
 
   window.api.onError((message) => {
     console.error('[RENDERER] OCR error:', message)
@@ -54,6 +52,30 @@ async function doAThing(): Promise<void> {
     if (meta) {
       meta.textContent = String(message).slice(0, 48)
     }
+  })
+}
+
+function addListeners(): void {
+  const addDevButton: HTMLElement | null = document.getElementById('btn-add-dev')
+  const addPlaceButton: HTMLElement | null = document.getElementById('btn-add-place')
+  const addFastenerButton: HTMLElement | null = document.getElementById('btn-add-fastener')
+  const addWasherButton: HTMLElement | null = document.getElementById('btn-add-washer')
+
+  addDevButton?.addEventListener('click', async () => {
+    const result = await window.api.addPartHandler(StepPartType.Dev)
+    console.log('result: ', result)
+  })
+  addPlaceButton?.addEventListener('click', async () => {
+    const result = await window.api.addPartHandler(StepPartType.Place)
+    console.log('result: ', result)
+  })
+  addFastenerButton?.addEventListener('click', async () => {
+    const result = await window.api.addPartHandler(StepPartType.Fastener)
+    console.log('result: ', result)
+  })
+  addWasherButton?.addEventListener('click', async () => {
+    const result = await window.api.addPartHandler(StepPartType.Washer)
+    console.log('result: ', result)
   })
 }
 

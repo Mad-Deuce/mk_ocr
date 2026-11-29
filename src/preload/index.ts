@@ -1,8 +1,9 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import { RecognizeResult } from '../main/shared/types/recognize.types'
+import { StepPartType } from '../shared/types'
 
 const api = {
-  onResult: (callback: (data: RecognizeResult) => void) => {
+  onRecognizeResult: (callback: (data: RecognizeResult) => void) => {
     const listener = (_event: Electron.IpcRendererEvent, data: RecognizeResult): void => {
       callback(data)
     }
@@ -40,7 +41,7 @@ const api = {
 
   getProperties: () => ipcRenderer.invoke('get-properties'),
 
-  addPartHandler: () => ipcRenderer.invoke('add-part-handler')
+  addPartHandler: (type: StepPartType) => ipcRenderer.invoke('add-part-handler', type)
 }
 
 contextBridge.exposeInMainWorld('api', api)

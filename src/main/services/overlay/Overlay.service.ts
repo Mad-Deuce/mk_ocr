@@ -1,7 +1,7 @@
 import { BrowserWindow, screen } from 'electron'
 
 import path from 'node:path'
-import { SCAN_REGION_HEIGHT, SCAN_REGION_WIDTH } from '../../config'
+import { SCAN_REGION_HEIGHT, SCAN_REGION_WIDTH } from '../../../shared/config'
 
 const Event = {
   ocrResult: 'ocr-result',
@@ -11,7 +11,7 @@ const Event = {
 
 export interface IOverlay {
   getInstance(): BrowserWindow
-  sendResult(result: unknown): void
+  sendRecognizeResult(result: unknown): void
   sendResultConfirm(isConfirmed: boolean): void
   sendError(error: unknown): void
   placeOverlay(cursorX: number, cursorY: number): void
@@ -62,7 +62,7 @@ export class Overlay implements IOverlay {
     return this.instance
   }
 
-  public sendResult(result: unknown): void {
+  public sendRecognizeResult(result: unknown): void {
     this.instance.webContents.send(Event.ocrResult, result)
   }
 

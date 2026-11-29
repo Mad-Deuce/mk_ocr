@@ -1,8 +1,8 @@
 import csv from 'csv-parser'
-// import { app } from 'electron'
+import { app } from 'electron'
 import fs from 'node:fs'
-// import path from 'node:path'
-import dictCsvPath from '../../../../resources/dict.csv?asset'
+import path from 'node:path'
+import stripBomStream from 'strip-bom-stream'
 import { StepPartType } from '../../../shared/types'
 
 export type Dict = {
@@ -20,16 +20,14 @@ class Dictionary {
   static dict: Map<string, Dict> = new Map()
 
   static async init(): Promise<void> {
-    // const csvPath = app.isPackaged
-    //   ? path.join(process.resourcesPath, 'dict.csv')
-    //   : path.join(__dirname, 'dict.csv')
+    const csvPath = path.join(app.getAppPath(), 'resources', 'dict.csv')
 
     return new Promise((resolve, reject) => {
-      fs.createReadStream(dictCsvPath)
-        .pipe(csv())
+      fs.createReadStream(csvPath)
+        .pipe(stripBomStream())
+        .pipe(csv({ separator: ';' }))
         .on('data', (row) => {
           const { key, ...data } = row
-
           this.dict.set(key, data as Dict)
         })
         .on('end', resolve)
@@ -38,7 +36,8 @@ class Dictionary {
   }
 
   static getValue = (key: string, stepPartType: StepPartType, isPlural: boolean): string => {
-    const dictRecord = Dictionary.get(key)
+    const dictRecord = this.dict.get(key)
+
     if (!dictRecord) {
       return key
     }
@@ -53,7 +52,13 @@ class Dictionary {
         return isPlural ? dictRecord.fastenerPlural : dictRecord.fastenerSingular
 
       case StepPartType.Washer:
-        return isPlural ? dictRecord.washerPlural : dictRecord.washerSingular
+        return isPlural
+          ? !dictRecord.washerPlural
+            ? dictRecord.washerPlural
+            : dictRecord.devPlural
+          : !dictRecord.washerSingular
+            ? dictRecord.washerSingular
+            : dictRecord.devSingular
 
       default:
         return key

@@ -27,6 +27,7 @@
     "@napi-rs/canvas": "^1.1.1",
     "csv-parser": "^3.2.1",
     "node-screenshots": "^0.2.8",
+    "strip-bom-stream": "^5.0.0",
     "winax": "^3.6.10"
   },
   "devDependencies": {

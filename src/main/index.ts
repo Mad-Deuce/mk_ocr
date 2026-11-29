@@ -1,12 +1,12 @@
 import { app, globalShortcut, ipcMain, screen } from 'electron'
-import { StepPartType } from '../shared/types'
 import {
   FONT,
   INTERVAL_MS,
   RECOGNIZE_THRESHOLD,
   SCAN_REGION_HEIGHT,
   SCAN_REGION_WIDTH
-} from './config'
+} from '../shared/config'
+import { StepPartType } from '../shared/types'
 import Dictionary from './services/dict/dict.service'
 import { ExcelService } from './services/excel/excel.service'
 import { IOverlay, Overlay } from './services/overlay/Overlay.service'
@@ -60,15 +60,10 @@ async function main(): Promise<void> {
 
     specificationRecord = ExcelService.findRecordByPosition(recognizeResult.text)
 
-    // if (specificationRecord) {
-    //   step.addPart(specificationRecord)
-    // }
-
-    overlay.sendResult({
+    overlay.sendRecognizeResult({
       text: specificationRecord
-        ? `${recognizeResult.displayText}-${specificationRecord.name} --- ${step.toString()}`
+        ? `${recognizeResult.displayText}-${specificationRecord.name}`
         : recognizeResult.displayText,
-      // text: step.toString(),
       confidence: Math.round(recognizeResult.confidence * 100),
       count: recognizeResult.count,
       threshold: recognizeResult.threshold
@@ -132,11 +127,8 @@ ipcMain.handle('get-properties', () => {
 })
 
 ipcMain.handle('add-part-handler', async (_, type: StepPartType) => {
-  console.log('Called from renderer: add-part-handler')
-  console.log('type: ', type)
   if (step && specificationRecord) {
     step.addPart(specificationRecord, type)
-    console.log(step.toString())
   }
-  return 'Result from main process'
+  return `Result from main process: ${step.toString()}`
 })

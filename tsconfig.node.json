@@ -4,7 +4,7 @@
     "electron.vite.config.*",
     "src/main/**/*",
     "src/preload/**/*",
-    "src/main/config.ts",
+    "src/shared/config.ts",
     "src/main/shared/types/recognize.types.ts",
     "src/shared/**/*"
   ],
