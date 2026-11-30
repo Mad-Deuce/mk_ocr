@@ -28,7 +28,7 @@ class Dictionary {
         .pipe(csv({ separator: ';' }))
         .on('data', (row) => {
           const { key, ...data } = row
-          this.dict.set(key, data as Dict)
+          this.dict.set(key.toUpperCase(), data as Dict)
         })
         .on('end', resolve)
         .on('error', reject)
@@ -36,7 +36,7 @@ class Dictionary {
   }
 
   static getValue = (key: string, stepPartType: StepPartType, isPlural: boolean): string => {
-    const dictRecord = this.dict.get(key)
+    const dictRecord = this.dict.get(key.toUpperCase())
 
     if (!dictRecord) {
       return key
@@ -53,12 +53,8 @@ class Dictionary {
 
       case StepPartType.Washer:
         return isPlural
-          ? !dictRecord.washerPlural
-            ? dictRecord.washerPlural
-            : dictRecord.devPlural
-          : !dictRecord.washerSingular
-            ? dictRecord.washerSingular
-            : dictRecord.devSingular
+          ? (dictRecord.washerPlural ?? dictRecord.devPlural)
+          : (dictRecord.washerSingular ?? dictRecord.devSingular)
 
       default:
         return key

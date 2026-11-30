@@ -57,8 +57,6 @@ export class InstallStep implements IInstallStep {
       default:
         break
     }
-
-    console.log('InstallStep2: ', this)
   }
 
   public removePartByPosition = (position: number): void => {
@@ -143,7 +141,7 @@ export class InstallStep implements IInstallStep {
         result = result.concat(', ')
       }
       const isPlural = v.length > 1 || v[0] > 1
-      result = result.concat(Dictionary.getValue(k, partsType, isPlural))
+      result = result.concat(Dictionary.getValue(k, partsType, isPlural) ?? k)
       result = result.concat(' ', POSITION_PREFIX)
       result = result.concat(' ', v.join(', '))
     })
@@ -165,7 +163,7 @@ export class InstallStep implements IInstallStep {
       }
       entry.push(Number(v.position))
 
-      mapByName.set(String(v.name), entry)
+      mapByName.set(key, entry)
     })
     return mapByName
   }
