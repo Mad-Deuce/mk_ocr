@@ -14,7 +14,7 @@
 <body>
 
 
-  <!-- <div class="wrapper" id="step-edit-wrapper" hidden>
+  <div class="wrapper" id="step-edit-wrapper">
     <label for="template-selector">Шаблон:</label>
     <select class="select" id="template-selector" name="template-selector">
       <option value="install">Установить изделие</option>
@@ -54,21 +54,22 @@
     <br />
     <button id="btn-save-step">Save</button>
     <button id="btn-copy-step">Copy</button>
-  </div> -->
+  </div>
 
   <div class="scan-region" id="scan-region" style="height: 50px; width: 50px;"></div>
 
-  <div class="wrapper" id="recognize-info-wrapper">
-    <div class="value" id="value">—</div>
-    <div class="meta" id="meta">Arial Bold 24 · Template matching</div>
+  <div class="wrapper" id="recognize-info">
+    <div class="value" id="recognize-value">—</div>
+    <div class="meta" id="recognize-meta">Arial Bold 24 · Template matching</div>
   </div>
-  <div class="menu" id="menu" hidden>
-    <fieldset>
+
+  <div class="menu" id="menu">
+    <fieldset class="fieldset">
       <legend>install/add as:</legend>
-      <button class="button" id="btn-add-dev">part</button>
-      <button class="button" id="btn-add-place">place</button>
-      <button class="button" id="btn-add-fastener">fastener</button>
-      <button class="button" id="btn-add-washer">washer</button>
+      <button class="btn btn-menu" id="btn-add-dev">part</button>
+      <button class="btn btn-menu" id="btn-add-place">place</button>
+      <button class="btn btn-menu" id="btn-add-fastener">fastener</button>
+      <button class="btn btn-menu" id="btn-add-washer">washer</button>
     </fieldset>
   </div>
 

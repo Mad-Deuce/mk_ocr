@@ -85,7 +85,7 @@ function stopLoop(): void {
 }
 
 function registerGlobalShortcut(): void {
-  globalShortcut.register('Control+Space', () => {
+  globalShortcut.register('Shift+Space', () => {
     isActivated = !isActivated
     if (isActivated) {
       overlay.getInstance().show()
@@ -96,7 +96,7 @@ function registerGlobalShortcut(): void {
     }
   })
 
-  globalShortcut.register('Control+Shift+Space', () => {
+  globalShortcut.register('Control+Space', () => {
     if (!isActivated) {
       return
     }

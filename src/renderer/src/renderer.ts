@@ -14,8 +14,8 @@ async function doAThing(): Promise<void> {
     scanRegion.style.height = SCAN_REGION_HEIGHT + 'px'
   }
 
-  const value: HTMLElement | null = document.getElementById('value')
-  const meta: HTMLElement | null = document.getElementById('meta')
+  const value: HTMLElement | null = document.getElementById('recognize-value')
+  const meta: HTMLElement | null = document.getElementById('recognize-meta')
 
   window.api.onRecognizeResult((data) => {
     if (!value || !meta) {
