@@ -28,15 +28,22 @@ async function doAThing(): Promise<void> {
 
   // renderMenu()
   const menu: HTMLElement | null = document.getElementById('menu')
+  const stepEditForm: HTMLElement | null = document.getElementById('step-edit-form')
+
   window.api.onConfirm((isConfirmed) => {
     if (!menu) {
       throw new Error('Renderer: menu render error')
     }
+    if (!stepEditForm) {
+      throw new Error('Renderer: stepEditForm render error')
+    }
 
     if (isConfirmed) {
       menu.removeAttribute('hidden')
+      stepEditForm.removeAttribute('hidden')
     } else {
       menu.setAttribute('hidden', '')
+      stepEditForm.setAttribute('hidden', '')
     }
   })
 

@@ -91,5 +91,7 @@ export class Overlay implements IOverlay {
     if (y < b.y) y = b.y
 
     this.instance.setPosition(Math.round(x), Math.round(y), false)
+    console.log(this.instance.getBounds())
+    console.log(this.instance.getPosition())
   }
 }
