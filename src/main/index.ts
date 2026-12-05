@@ -1,4 +1,5 @@
 import { app, globalShortcut, ipcMain, screen } from 'electron'
+import path from 'node:path'
 import {
   FONT,
   INTERVAL_MS,
@@ -9,13 +10,14 @@ import {
 import { StepPartType } from '../shared/types'
 import Dictionary from './services/dict/dict.service'
 import { ExcelService } from './services/excel/excel.service'
-import { IOverlay, Overlay } from './services/overlay/Overlay.service'
+import { IOverlay, Overlay } from './shared/classes/overlay/Overlay'
 import { Recognizer } from './services/recognize/Recognizer.service'
 import { IRecognizer, RecognizeResult } from './services/recognize/Recognizer.types'
 import { Scanner } from './services/scan/Scanner.service'
 import { IScanner } from './services/scan/Scanner.types'
 import { InstallStep } from './services/step/step'
 import { SpecificationRecord } from './shared/types/excel.types'
+import { InfoOverlay } from './shared/classes/overlay/InfoOverlay'
 
 const properties = {
   SCAN_REGION_HEIGHT,
@@ -26,7 +28,9 @@ const properties = {
 const recognizer: IRecognizer = new Recognizer()
 const scanner: IScanner = new Scanner()
 
-let overlay: IOverlay
+let scanOverlay: IOverlay
+let recognizeInfoOverlay: IOverlay
+
 let isActivated = false
 let isConfirmed = false
 let recognizeResult: RecognizeResult
@@ -40,14 +44,30 @@ let intervalID: ReturnType<typeof setInterval>
 app.whenReady().then(async () => {
   await Dictionary.init()
 
-  overlay = new Overlay()
-  overlay.getInstance().hide()
+  scanOverlay = await initScanOverlay()
+  recognizeInfoOverlay = await initRecognizeInfoOverlay()
 
   registerGlobalShortcut()
 })
 
+async function initScanOverlay(): Promise<Overlay> {
+  const preloadPath = path.join(__dirname, '../preload/index.js')
+  const htmlPath = path.join(__dirname, '../renderer/scan/index.html')
+  const overlay = new Overlay(htmlPath, preloadPath, SCAN_REGION_WIDTH, SCAN_REGION_HEIGHT)
+  overlay.getInstance().hide()
+  return overlay
+}
+
+async function initRecognizeInfoOverlay(): Promise<Overlay> {
+  const preloadPath = path.join(__dirname, '../preload/index.js')
+  const htmlPath = path.join(__dirname, '../renderer/recognizeInfo/index.html')
+  const overlay = new InfoOverlay(htmlPath, preloadPath)
+  overlay.getInstance().hide()
+  return overlay
+}
+
 async function main(): Promise<void> {
-  if (busy || !isActivated || !overlay || overlay.getInstance().isDestroyed()) return
+  if (busy || !isActivated || !scanOverlay || scanOverlay.getInstance().isDestroyed()) return
   busy = true
   try {
     const cursor = screen.getCursorScreenPoint()
@@ -55,13 +75,14 @@ async function main(): Promise<void> {
 
     recognizeResult = recognizer.recognize(scanResult)
 
-    overlay.placeOverlay(cursor.x, cursor.y)
+    scanOverlay.placeOverlay(cursor.x, cursor.y)
+    recognizeInfoOverlay.placeOverlay(cursor.x, cursor.y)
 
     // Lazy: connects on first use, retries with cooldown if Excel/workbook wasn't ready
     ExcelService.ensureInitialized()
     specificationRecord = ExcelService.findRecordByPosition(recognizeResult.text)
 
-    overlay.sendRecognizeResult({
+    recognizeInfoOverlay.sendRecognizeResult({
       text: specificationRecord
         ? `${recognizeResult.displayText}-${specificationRecord.name}`
         : recognizeResult.displayText,
@@ -70,7 +91,7 @@ async function main(): Promise<void> {
       threshold: recognizeResult.threshold
     })
   } catch (error) {
-    overlay.sendError(error)
+    recognizeInfoOverlay.sendError(error)
   } finally {
     busy = false
   }
@@ -89,11 +110,13 @@ function registerGlobalShortcut(): void {
   globalShortcut.register('Shift+Space', () => {
     isActivated = !isActivated
     if (isActivated) {
-      overlay.getInstance().show()
+      scanOverlay.getInstance().show()
+      recognizeInfoOverlay.getInstance().show()
       startLoop()
     } else {
       stopLoop()
-      overlay.getInstance().hide()
+      scanOverlay.getInstance().hide()
+      recognizeInfoOverlay.getInstance().hide()
     }
   })
 
@@ -104,14 +127,17 @@ function registerGlobalShortcut(): void {
 
     isConfirmed = !isConfirmed
     if (isConfirmed) {
-      overlay.getInstance().setIgnoreMouseEvents(false)
+      scanOverlay.getInstance().setIgnoreMouseEvents(false)
+      recognizeInfoOverlay.getInstance().setIgnoreMouseEvents(false)
       stopLoop()
+      // overlay.extendOverlay()
     } else {
-      overlay.getInstance().setIgnoreMouseEvents(true, { forward: true })
+      scanOverlay.getInstance().setIgnoreMouseEvents(true, { forward: true })
+      recognizeInfoOverlay.getInstance().setIgnoreMouseEvents(true, { forward: true })
       startLoop()
     }
 
-    overlay.sendResultConfirm(isConfirmed)
+    scanOverlay.sendResultConfirm(isConfirmed)
   })
 
   globalShortcut.register('Escape', () => app.quit())

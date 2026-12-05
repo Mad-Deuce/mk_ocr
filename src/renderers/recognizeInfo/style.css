@@ -1,0 +1,38 @@
+@import '../assets/base.css';
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: fit-content;
+  height: fit-content;
+  overflow: hidden;
+  background: transparent;
+  font-family: Arial, sans-serif;
+}
+
+.wrapper {
+  padding: 5px;
+  border-radius: 8px;
+  background: rgba(20, 22, 26, 0.9);
+}
+
+.value {
+  /* line-height: 28px; */
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: blanchedalmond;
+}
+.meta {
+  font-size: 0.8rem;
+  line-height: 12px;
+  color: blanchedalmond;
+  white-space: nowrap;
+}

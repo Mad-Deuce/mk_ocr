@@ -15,6 +15,11 @@ body {
   font-family: Arial, sans-serif;
 }
 
+textarea {
+  resize: none;
+  width: 100%;
+}
+
 .scan-region {
   background: rgba(20, 22, 26, 0.2);
   border-radius: 8px;

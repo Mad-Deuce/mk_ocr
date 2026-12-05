@@ -1,8 +1,5 @@
 import { BrowserWindow, screen } from 'electron'
 
-import path from 'node:path'
-import { SCAN_REGION_HEIGHT, SCAN_REGION_WIDTH } from '../../../shared/config'
-
 const Event = {
   ocrResult: 'ocr-result',
   ocrResultConfirm: 'ocr-result-confirm',
@@ -15,16 +12,16 @@ export interface IOverlay {
   sendResultConfirm(isConfirmed: boolean): void
   sendError(error: unknown): void
   placeOverlay(cursorX: number, cursorY: number): void
+  extendOverlay(): void
 }
 
 export class Overlay implements IOverlay {
-  private instance: BrowserWindow
+  protected instance: BrowserWindow
 
-  constructor() {
-    const preloadPath = path.join(__dirname, '../preload/index.js')
-    const htmlPath = path.join(__dirname, '../renderer/index.html')
-
+  constructor(htmlPath: string, preloadPath: string, width?: number, height?: number) {
     this.instance = new BrowserWindow({
+      width: width,
+      height: height,
       show: true,
       frame: false,
       transparent: true,
@@ -82,16 +79,34 @@ export class Overlay implements IOverlay {
     const display = screen.getDisplayNearestPoint({ x: cursorX, y: cursorY })
     const b = display.bounds
 
-    let x = cursorX - SCAN_REGION_WIDTH / 2
-    if (x + SCAN_REGION_WIDTH > b.x + b.width) x = b.x + b.width - SCAN_REGION_WIDTH
+    let x = cursorX - this.instance.getBounds().width / 2
+    if (x + this.instance.getBounds().width > b.x + b.width)
+      x = b.x + b.width - this.instance.getBounds().width
     if (x < b.x) x = b.x
 
-    let y = cursorY - SCAN_REGION_HEIGHT / 2
-    if (y + SCAN_REGION_HEIGHT > b.y + b.height) y = b.y + b.height - SCAN_REGION_HEIGHT
+    let y = cursorY - this.instance.getBounds().height / 2
+    if (y + this.instance.getBounds().height > b.y + b.height)
+      y = b.y + b.height - this.instance.getBounds().height
     if (y < b.y) y = b.y
 
     this.instance.setPosition(Math.round(x), Math.round(y), false)
-    console.log(this.instance.getBounds())
-    console.log(this.instance.getPosition())
+  }
+
+  public extendOverlay(): void {
+    const cursor = screen.getCursorScreenPoint()
+    const display = screen.getDisplayNearestPoint({ x: cursor.x, y: cursor.y })
+    const b = display.bounds
+
+    // let x = b.x
+    // if (x + SCAN_REGION_WIDTH > b.x + b.width) x = b.x + b.width - SCAN_REGION_WIDTH
+    // if (x < b.x) x = b.x
+
+    // let y = b.y
+    // if (y + SCAN_REGION_HEIGHT > b.y + b.height) y = b.y + b.height - SCAN_REGION_HEIGHT
+    // if (y < b.y) y = b.y
+
+    this.instance.setPosition(Math.round(b.x), Math.round(b.y), false)
+    // console.log(this.instance.getBounds())
+    // console.log(this.instance.getPosition())
   }
 }

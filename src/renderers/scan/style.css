@@ -1,0 +1,23 @@
+@import '../assets/base.css';
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: fit-content;
+  height: fit-content;
+  overflow: hidden;
+  background: transparent;
+  font-family: Arial, sans-serif;
+}
+
+.scan-region {
+  background: rgba(20, 22, 26, 0.2);
+  border-radius: 8px;
+  /* height: 50px;
+  width: 50px; */
+}
