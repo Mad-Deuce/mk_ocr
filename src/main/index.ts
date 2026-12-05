@@ -25,7 +25,6 @@ const properties = {
 }
 const recognizer: IRecognizer = new Recognizer()
 const scanner: IScanner = new Scanner()
-ExcelService.initExcelService()
 
 let overlay: IOverlay
 let isActivated = false
@@ -58,6 +57,8 @@ async function main(): Promise<void> {
 
     overlay.placeOverlay(cursor.x, cursor.y)
 
+    // Lazy: connects on first use, retries with cooldown if Excel/workbook wasn't ready
+    ExcelService.ensureInitialized()
     specificationRecord = ExcelService.findRecordByPosition(recognizeResult.text)
 
     overlay.sendRecognizeResult({
@@ -118,6 +119,7 @@ function registerGlobalShortcut(): void {
 
 app.on('will-quit', () => {
   globalShortcut.unregisterAll()
+  ExcelService.dispose()
 })
 
 app.on('window-all-closed', () => app.quit())
