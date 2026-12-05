@@ -1,5 +1,5 @@
 import { screen } from 'electron'
-import { SCAN_REGION_HEIGHT, SCAN_REGION_WIDTH } from '../../../../shared/config'
+import { SCAN_OVERLAY_HEIGHT, SCAN_OVERLAY_WIDTH } from '../../../../shared/config'
 import { Overlay } from './Overlay'
 
 export class InfoOverlay extends Overlay {
@@ -7,14 +7,14 @@ export class InfoOverlay extends Overlay {
     const display = screen.getDisplayNearestPoint({ x: cursorX, y: cursorY })
     const b = display.bounds
 
-    let x = cursorX - SCAN_REGION_WIDTH / 2
+    let x = cursorX - SCAN_OVERLAY_WIDTH / 2
     if (x + this.instance.getBounds().width > b.x + b.width)
       x = b.x + b.width - this.instance.getBounds().width
     if (x < b.x) x = b.x
 
-    let y = cursorY + SCAN_REGION_HEIGHT / 2
+    let y = cursorY + SCAN_OVERLAY_HEIGHT / 2
     if (y + this.instance.getBounds().height > b.y + b.height)
-      y = cursorY - SCAN_REGION_HEIGHT / 2 - this.instance.getBounds().height
+      y = cursorY - SCAN_OVERLAY_HEIGHT / 2 - this.instance.getBounds().height
     if (y < b.y) y = b.y
 
     this.instance.setPosition(Math.round(x), Math.round(y), false)

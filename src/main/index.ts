@@ -2,26 +2,31 @@ import { app, globalShortcut, ipcMain, screen } from 'electron'
 import path from 'node:path'
 import {
   FONT,
+  INFO_OVERLAY_HEIGHT,
+  INFO_OVERLAY_WIDTH,
   INTERVAL_MS,
+  PART_CONTROL_OVERLAY_HEIGHT,
+  PART_CONTROL_OVERLAY_WIDTH,
   RECOGNIZE_THRESHOLD,
-  SCAN_REGION_HEIGHT,
-  SCAN_REGION_WIDTH
+  SCAN_OVERLAY_HEIGHT,
+  SCAN_OVERLAY_WIDTH
 } from '../shared/config'
 import { StepPartType } from '../shared/types'
 import Dictionary from './services/dict/dict.service'
 import { ExcelService } from './services/excel/excel.service'
-import { IOverlay, Overlay } from './shared/classes/overlay/Overlay'
 import { Recognizer } from './services/recognize/Recognizer.service'
 import { IRecognizer, RecognizeResult } from './services/recognize/Recognizer.types'
 import { Scanner } from './services/scan/Scanner.service'
 import { IScanner } from './services/scan/Scanner.types'
 import { InstallStep } from './services/step/step'
-import { SpecificationRecord } from './shared/types/excel.types'
 import { InfoOverlay } from './shared/classes/overlay/InfoOverlay'
+import { IOverlay, Overlay } from './shared/classes/overlay/Overlay'
+import { PartControlOverlay } from './shared/classes/overlay/PartControlOverlay'
+import { SpecificationRecord } from './shared/types/excel.types'
 
 const properties = {
-  SCAN_REGION_HEIGHT,
-  SCAN_REGION_WIDTH,
+  SCAN_REGION_HEIGHT: SCAN_OVERLAY_HEIGHT,
+  SCAN_REGION_WIDTH: SCAN_OVERLAY_WIDTH,
   FONT,
   RECOGNIZE_THRESHOLD
 }
@@ -30,6 +35,7 @@ const scanner: IScanner = new Scanner()
 
 let scanOverlay: IOverlay
 let recognizeInfoOverlay: IOverlay
+let partControlOverlay: IOverlay
 
 let isActivated = false
 let isConfirmed = false
@@ -46,6 +52,7 @@ app.whenReady().then(async () => {
 
   scanOverlay = await initScanOverlay()
   recognizeInfoOverlay = await initRecognizeInfoOverlay()
+  partControlOverlay = await initPartControlOverlay()
 
   registerGlobalShortcut()
 })
@@ -53,7 +60,7 @@ app.whenReady().then(async () => {
 async function initScanOverlay(): Promise<Overlay> {
   const preloadPath = path.join(__dirname, '../preload/index.js')
   const htmlPath = path.join(__dirname, '../renderer/scan/index.html')
-  const overlay = new Overlay(htmlPath, preloadPath, SCAN_REGION_WIDTH, SCAN_REGION_HEIGHT)
+  const overlay = new Overlay(htmlPath, preloadPath, SCAN_OVERLAY_WIDTH, SCAN_OVERLAY_HEIGHT)
   overlay.getInstance().hide()
   return overlay
 }
@@ -61,7 +68,20 @@ async function initScanOverlay(): Promise<Overlay> {
 async function initRecognizeInfoOverlay(): Promise<Overlay> {
   const preloadPath = path.join(__dirname, '../preload/index.js')
   const htmlPath = path.join(__dirname, '../renderer/recognizeInfo/index.html')
-  const overlay = new InfoOverlay(htmlPath, preloadPath)
+  const overlay = new InfoOverlay(htmlPath, preloadPath, INFO_OVERLAY_WIDTH, INFO_OVERLAY_HEIGHT)
+  overlay.getInstance().hide()
+  return overlay
+}
+
+async function initPartControlOverlay(): Promise<Overlay> {
+  const preloadPath = path.join(__dirname, '../preload/index.js')
+  const htmlPath = path.join(__dirname, '../renderer/partControl/index.html')
+  const overlay = new PartControlOverlay(
+    htmlPath,
+    preloadPath,
+    PART_CONTROL_OVERLAY_WIDTH,
+    PART_CONTROL_OVERLAY_HEIGHT
+  )
   overlay.getInstance().hide()
   return overlay
 }
@@ -77,6 +97,7 @@ async function main(): Promise<void> {
 
     scanOverlay.placeOverlay(cursor.x, cursor.y)
     recognizeInfoOverlay.placeOverlay(cursor.x, cursor.y)
+    partControlOverlay.placeOverlay(cursor.x, cursor.y)
 
     // Lazy: connects on first use, retries with cooldown if Excel/workbook wasn't ready
     ExcelService.ensureInitialized()
@@ -129,15 +150,20 @@ function registerGlobalShortcut(): void {
     if (isConfirmed) {
       scanOverlay.getInstance().setIgnoreMouseEvents(false)
       recognizeInfoOverlay.getInstance().setIgnoreMouseEvents(false)
+      partControlOverlay.getInstance().setIgnoreMouseEvents(false)
+      partControlOverlay.getInstance().show()
+
       stopLoop()
-      // overlay.extendOverlay()
     } else {
       scanOverlay.getInstance().setIgnoreMouseEvents(true, { forward: true })
       recognizeInfoOverlay.getInstance().setIgnoreMouseEvents(true, { forward: true })
+      partControlOverlay.getInstance().setIgnoreMouseEvents(true, { forward: true })
+      partControlOverlay.getInstance().hide()
+
       startLoop()
     }
 
-    scanOverlay.sendResultConfirm(isConfirmed)
+    partControlOverlay.sendResultConfirm(isConfirmed)
   })
 
   globalShortcut.register('Escape', () => app.quit())

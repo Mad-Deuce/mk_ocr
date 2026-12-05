@@ -1,5 +1,11 @@
-export const SCAN_REGION_WIDTH = 50
-export const SCAN_REGION_HEIGHT = 50
+export const SCAN_OVERLAY_WIDTH = 50
+export const SCAN_OVERLAY_HEIGHT = 50
+
+export const INFO_OVERLAY_WIDTH = 300
+export const INFO_OVERLAY_HEIGHT = 50
+
+export const PART_CONTROL_OVERLAY_WIDTH = 300
+export const PART_CONTROL_OVERLAY_HEIGHT = 66
 
 export const INTERVAL_MS = 100 // ~3.3 checks/sec
 

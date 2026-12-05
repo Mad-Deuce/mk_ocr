@@ -1,4 +1,4 @@
-import { FONT, SCAN_REGION_HEIGHT, SCAN_REGION_WIDTH } from '../../shared/config'
+import { FONT, SCAN_OVERLAY_HEIGHT, SCAN_OVERLAY_WIDTH } from '../../shared/config'
 import { StepPartType } from '../../shared/types'
 
 function init(): void {
@@ -10,8 +10,8 @@ function init(): void {
 async function doAThing(): Promise<void> {
   const scanRegion: HTMLElement | null = document.getElementById('scan-region')
   if (scanRegion) {
-    scanRegion.style.width = SCAN_REGION_WIDTH + 'px'
-    scanRegion.style.height = SCAN_REGION_HEIGHT + 'px'
+    scanRegion.style.width = SCAN_OVERLAY_WIDTH + 'px'
+    scanRegion.style.height = SCAN_OVERLAY_HEIGHT + 'px'
   }
 
   const value: HTMLElement | null = document.getElementById('recognize-value')

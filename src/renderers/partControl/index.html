@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Electron</title>
+  <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+
+  <link href="./style.css" type="text/css" rel="stylesheet" />
+</head>
+
+<body>
+  <div id="menu" >
+    <div class="wrapper">
+      <fieldset class="fieldset">
+        <legend>install/add as:</legend>
+        <div class="grid">
+          <button class="btn btn-menu" id="btn-add-dev">dev</button>
+          <button class="btn btn-menu" id="btn-add-place">place</button>
+          <button class="btn btn-menu" id="btn-add-fastener">fastener</button>
+          <button class="btn btn-menu" id="btn-add-washer">washer</button>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+
+  <script type="module" src="./renderer.ts"></script>
+</body>
+
+</html>

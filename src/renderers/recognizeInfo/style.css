@@ -8,7 +8,7 @@ html,
 body {
   margin: 0;
   padding: 0;
-  width: fit-content;
+  width: 100%;
   height: fit-content;
   overflow: hidden;
   background: transparent;

@@ -1,20 +1,20 @@
 import { Monitor } from 'node-screenshots'
-import { SCAN_REGION_HEIGHT, SCAN_REGION_WIDTH } from '../../../shared/config'
+import { SCAN_OVERLAY_HEIGHT, SCAN_OVERLAY_WIDTH } from '../../../shared/config'
 import { Box, Cursor, IScanner, ScanResult } from './Scanner.types'
 
 export class Scanner implements IScanner {
   public async scan(cursor: Cursor): Promise<ScanResult> {
     //   const cursor = screen.getCursorScreenPoint()
-    const left = Math.round(cursor.x - SCAN_REGION_WIDTH / 2)
-    const top = Math.round(cursor.y - SCAN_REGION_HEIGHT / 2)
+    const left = Math.round(cursor.x - SCAN_OVERLAY_WIDTH / 2)
+    const top = Math.round(cursor.y - SCAN_OVERLAY_HEIGHT / 2)
     const rgba = await this.captureVirtualRegion({
       x: left,
       y: top,
-      w: SCAN_REGION_WIDTH,
-      h: SCAN_REGION_HEIGHT
+      w: SCAN_OVERLAY_WIDTH,
+      h: SCAN_OVERLAY_HEIGHT
     })
 
-    return { rgba, width: SCAN_REGION_WIDTH, height: SCAN_REGION_HEIGHT }
+    return { rgba, width: SCAN_OVERLAY_WIDTH, height: SCAN_OVERLAY_HEIGHT }
   }
 
   private async captureVirtualRegion(box: Box): Promise<Buffer<ArrayBuffer>> {
