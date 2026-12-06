@@ -1,4 +1,4 @@
-@import './base.css';
+@import '../assets/base.css';
 
 * {
   box-sizing: border-box;
@@ -20,11 +20,6 @@ textarea {
   width: 100%;
 }
 
-.scan-region {
-  background: rgba(20, 22, 26, 0.2);
-  border-radius: 8px;
-}
-
 .wrapper {
   padding: 5px;
   border-radius: 8px;
@@ -36,22 +31,6 @@ textarea {
   gap: 4px;
 }
 
-.value {
-  /* line-height: 28px; */
-  font-size: 1rem;
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: blanchedalmond;
-}
-.meta {
-  font-size: 0.8rem;
-  line-height: 12px;
-  color: blanchedalmond;
-  white-space: nowrap;
-}
-
 .fieldset {
   font-size: 0.8rem;
   border-radius: 6px;
@@ -59,6 +38,7 @@ textarea {
 
   border-color: blanchedalmond;
 }
+
 .btn {
   border-radius: 4px;
   border-color: blanchedalmond;
@@ -73,23 +53,4 @@ textarea {
 }
 .input-change-quantity {
   width: 40px;
-}
-
-@media (max-width: 720px) {
-  .text {
-    font-size: 20px;
-  }
-}
-
-@media (max-width: 620px) {
-  .versions {
-    display: none;
-  }
-}
-
-@media (max-width: 350px) {
-  .tip,
-  .actions {
-    display: none;
-  }
 }

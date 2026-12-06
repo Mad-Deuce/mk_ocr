@@ -12,7 +12,6 @@ export interface IOverlay {
   sendResultConfirm(isConfirmed: boolean): void
   sendError(error: unknown): void
   placeOverlay(cursorX: number, cursorY: number): void
-  extendOverlay(): void
 }
 
 export class Overlay implements IOverlay {
@@ -90,23 +89,5 @@ export class Overlay implements IOverlay {
     if (y < b.y) y = b.y
 
     this.instance.setPosition(Math.round(x), Math.round(y), false)
-  }
-
-  public extendOverlay(): void {
-    const cursor = screen.getCursorScreenPoint()
-    const display = screen.getDisplayNearestPoint({ x: cursor.x, y: cursor.y })
-    const b = display.bounds
-
-    // let x = b.x
-    // if (x + SCAN_REGION_WIDTH > b.x + b.width) x = b.x + b.width - SCAN_REGION_WIDTH
-    // if (x < b.x) x = b.x
-
-    // let y = b.y
-    // if (y + SCAN_REGION_HEIGHT > b.y + b.height) y = b.y + b.height - SCAN_REGION_HEIGHT
-    // if (y < b.y) y = b.y
-
-    this.instance.setPosition(Math.round(b.x), Math.round(b.y), false)
-    // console.log(this.instance.getBounds())
-    // console.log(this.instance.getPosition())
   }
 }

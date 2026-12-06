@@ -9,10 +9,10 @@ export default defineConfig({
     build: {
       rollupOptions: {
         input: {
-          index: resolve(__dirname, 'src/renderers/index.html'),
           scan: resolve(__dirname, 'src/renderers/scan/index.html'),
-          recognizeInfo: resolve(__dirname, 'src/renderers/recognizeInfo/index.html'),
-          partControl: resolve(__dirname, 'src/renderers/partControl/index.html')
+          recognizeInfo: resolve(__dirname, 'src/renderers/recognize_info/index.html'),
+          partControl: resolve(__dirname, 'src/renderers/part_control/index.html'),
+          stepEdit: resolve(__dirname, 'src/renderers/step_edit/index.html')
         }
       }
     }

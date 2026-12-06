@@ -8,12 +8,12 @@
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
 
-  <link href="./assets/main.css" type="text/css" rel="stylesheet" />
+  <link href="./style.css" type="text/css" rel="stylesheet" />
 </head>
 
 <body>
 
-  <div id="step-edit-form" hidden>
+  <div id="step-edit-form">
     <div class="wrapper">
       <fieldset class="fieldset">
         <legend>Template</legend>
@@ -63,28 +63,7 @@
     </div>
   </div>
 
-  <div class="scan-region" id="scan-region" style="height: 50px; width: 50px;"></div>
-
-  <div class="wrapper" id="recognize-info">
-    <div class="value" id="recognize-value">—</div>
-    <div class="meta" id="recognize-meta">Arial Bold 24 · Template matching</div>
-  </div>
-
-  <div id="menu" hidden>
-    <div class="wrapper">
-      <fieldset class="fieldset">
-        <legend>install/add as:</legend>
-        <div class="grid">
-          <button class="btn btn-menu" id="btn-add-dev">dev</button>
-          <button class="btn btn-menu" id="btn-add-place">place</button>
-          <button class="btn btn-menu" id="btn-add-fastener">fastener</button>
-          <button class="btn btn-menu" id="btn-add-washer">washer</button>
-        </div>
-      </fieldset>
-    </div>
-  </div>
-
-  <script type="module" src="./src/renderer.ts"></script>
+  <script type="module" src="./renderer.ts"></script>
 </body>
 
 </html>

@@ -9,7 +9,9 @@ import {
   PART_CONTROL_OVERLAY_WIDTH,
   RECOGNIZE_THRESHOLD,
   SCAN_OVERLAY_HEIGHT,
-  SCAN_OVERLAY_WIDTH
+  SCAN_OVERLAY_WIDTH,
+  STEP_EDIT_OVERLAY_HEIGHT,
+  STEP_EDIT_OVERLAY_WIDTH
 } from '../shared/config'
 import { StepPartType } from '../shared/types'
 import Dictionary from './services/dict/dict.service'
@@ -22,6 +24,7 @@ import { InstallStep } from './services/step/step'
 import { InfoOverlay } from './shared/classes/overlay/InfoOverlay'
 import { IOverlay, Overlay } from './shared/classes/overlay/Overlay'
 import { PartControlOverlay } from './shared/classes/overlay/PartControlOverlay'
+import { StepEditOverlay } from './shared/classes/overlay/StepEditOverlay'
 import { SpecificationRecord } from './shared/types/excel.types'
 
 const properties = {
@@ -36,6 +39,7 @@ const scanner: IScanner = new Scanner()
 let scanOverlay: IOverlay
 let recognizeInfoOverlay: IOverlay
 let partControlOverlay: IOverlay
+let stepEditOverlay: IOverlay
 
 let isActivated = false
 let isConfirmed = false
@@ -53,6 +57,7 @@ app.whenReady().then(async () => {
   scanOverlay = await initScanOverlay()
   recognizeInfoOverlay = await initRecognizeInfoOverlay()
   partControlOverlay = await initPartControlOverlay()
+  stepEditOverlay = await initStepEditOverlay()
 
   registerGlobalShortcut()
 })
@@ -67,7 +72,7 @@ async function initScanOverlay(): Promise<Overlay> {
 
 async function initRecognizeInfoOverlay(): Promise<Overlay> {
   const preloadPath = path.join(__dirname, '../preload/index.js')
-  const htmlPath = path.join(__dirname, '../renderer/recognizeInfo/index.html')
+  const htmlPath = path.join(__dirname, '../renderer/recognize_info/index.html')
   const overlay = new InfoOverlay(htmlPath, preloadPath, INFO_OVERLAY_WIDTH, INFO_OVERLAY_HEIGHT)
   overlay.getInstance().hide()
   return overlay
@@ -75,12 +80,25 @@ async function initRecognizeInfoOverlay(): Promise<Overlay> {
 
 async function initPartControlOverlay(): Promise<Overlay> {
   const preloadPath = path.join(__dirname, '../preload/index.js')
-  const htmlPath = path.join(__dirname, '../renderer/partControl/index.html')
+  const htmlPath = path.join(__dirname, '../renderer/part_control/index.html')
   const overlay = new PartControlOverlay(
     htmlPath,
     preloadPath,
     PART_CONTROL_OVERLAY_WIDTH,
     PART_CONTROL_OVERLAY_HEIGHT
+  )
+  overlay.getInstance().hide()
+  return overlay
+}
+
+async function initStepEditOverlay(): Promise<Overlay> {
+  const preloadPath = path.join(__dirname, '../preload/index.js')
+  const htmlPath = path.join(__dirname, '../renderer/step_edit/index.html')
+  const overlay = new StepEditOverlay(
+    htmlPath,
+    preloadPath,
+    STEP_EDIT_OVERLAY_WIDTH,
+    STEP_EDIT_OVERLAY_HEIGHT
   )
   overlay.getInstance().hide()
   return overlay
@@ -98,6 +116,7 @@ async function main(): Promise<void> {
     scanOverlay.placeOverlay(cursor.x, cursor.y)
     recognizeInfoOverlay.placeOverlay(cursor.x, cursor.y)
     partControlOverlay.placeOverlay(cursor.x, cursor.y)
+    stepEditOverlay.placeOverlay(cursor.x, cursor.y)
 
     // Lazy: connects on first use, retries with cooldown if Excel/workbook wasn't ready
     ExcelService.ensureInitialized()
@@ -138,6 +157,8 @@ function registerGlobalShortcut(): void {
       stopLoop()
       scanOverlay.getInstance().hide()
       recognizeInfoOverlay.getInstance().hide()
+      partControlOverlay.getInstance().hide()
+      stepEditOverlay.getInstance().hide()
     }
   })
 
@@ -152,6 +173,8 @@ function registerGlobalShortcut(): void {
       recognizeInfoOverlay.getInstance().setIgnoreMouseEvents(false)
       partControlOverlay.getInstance().setIgnoreMouseEvents(false)
       partControlOverlay.getInstance().show()
+      stepEditOverlay.getInstance().setIgnoreMouseEvents(false)
+      stepEditOverlay.getInstance().show()
 
       stopLoop()
     } else {
@@ -159,11 +182,14 @@ function registerGlobalShortcut(): void {
       recognizeInfoOverlay.getInstance().setIgnoreMouseEvents(true, { forward: true })
       partControlOverlay.getInstance().setIgnoreMouseEvents(true, { forward: true })
       partControlOverlay.getInstance().hide()
+      stepEditOverlay.getInstance().setIgnoreMouseEvents(true, { forward: true })
+      stepEditOverlay.getInstance().hide()
 
       startLoop()
     }
 
     partControlOverlay.sendResultConfirm(isConfirmed)
+    stepEditOverlay.sendResultConfirm(isConfirmed)
   })
 
   globalShortcut.register('Escape', () => app.quit())
