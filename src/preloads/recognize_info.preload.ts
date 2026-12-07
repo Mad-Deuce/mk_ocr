@@ -1,16 +1,16 @@
 import { contextBridge, ipcRenderer } from 'electron'
-import { RecognizeResult } from '../main/classes/recognizer/Recognizer.types'
+import { RecognizeResult } from '../shared/Recognizer.types'
 
 const api = {
-  onRecognizeResult: (callback: (data: RecognizeResult) => void) => {
+  onData: (callback: (data: RecognizeResult) => void) => {
     const listener = (_event: Electron.IpcRendererEvent, data: RecognizeResult): void => {
       callback(data)
     }
 
-    ipcRenderer.on('ocr-result', listener)
+    ipcRenderer.on('data', listener)
 
     return () => {
-      ipcRenderer.removeListener('ocr-result', listener)
+      ipcRenderer.removeListener('data', listener)
     }
   },
 
@@ -19,10 +19,10 @@ const api = {
       callback(message)
     }
 
-    ipcRenderer.on('ocr-error', listener)
+    ipcRenderer.on('error', listener)
 
     return () => {
-      ipcRenderer.removeListener('ocr-error', listener)
+      ipcRenderer.removeListener('error', listener)
     }
   }
 }

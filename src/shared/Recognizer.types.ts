@@ -24,4 +24,3 @@ export type RecognizeResult = {
 export interface IRecognizer {
   recognize(scanResult: ScanResult): RecognizeResult
 }
-

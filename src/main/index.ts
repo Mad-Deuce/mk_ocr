@@ -6,13 +6,13 @@ import {
   SCAN_OVERLAY_HEIGHT,
   SCAN_OVERLAY_WIDTH
 } from '../shared/config'
-import { StepPartType } from '../shared/types'
+import { IRecognizer, RecognizeResult } from '../shared/Recognizer.types'
+import { StepPartType } from '../shared/StepPart.types'
 import Dictionary from './classes/dictionary/Dictionary'
 import { ExcelService } from './classes/excel/excel.service'
 import { SpecificationRecord } from './classes/excel/excel.types'
 import { IOverlay } from './classes/overlay/Overlay'
 import { Recognizer } from './classes/recognizer/Recognizer'
-import { IRecognizer, RecognizeResult } from './classes/recognizer/Recognizer.types'
 import { Scanner } from './classes/scanner/Scanner'
 import { IScanner } from './classes/scanner/Scanner.types'
 import { InstallStep } from './classes/step/InstallStep'
@@ -76,7 +76,7 @@ async function main(): Promise<void> {
     ExcelService.ensureInitialized()
     specificationRecord = ExcelService.findRecordByPosition(recognizeResult.text)
 
-    recognizeInfoOverlay.sendRecognizeResult({
+    recognizeInfoOverlay.sendData({
       text: specificationRecord
         ? `${recognizeResult.displayText}-${specificationRecord.name}`
         : recognizeResult.displayText,
@@ -141,9 +141,6 @@ function registerGlobalShortcut(): void {
 
       startLoop()
     }
-
-    partControlOverlay.sendResultConfirm(isConfirmed)
-    stepEditOverlay.sendResultConfirm(isConfirmed)
   })
 
   globalShortcut.register('Escape', () => app.quit())
@@ -164,5 +161,6 @@ ipcMain.handle('add-part-handler', async (_, type: StepPartType) => {
   if (step && specificationRecord) {
     step.addPart(specificationRecord, type)
   }
+  stepEditOverlay.sendData(step.toString())
   return `Result from main process: ${step.toString()}`
 })

@@ -1,4 +1,5 @@
 import { FONT } from '../../shared/config'
+import { RecognizeResult } from '../../shared/Recognizer.types'
 
 function init(): void {
   window.addEventListener('DOMContentLoaded', () => {
@@ -10,13 +11,13 @@ async function doAThing(): Promise<void> {
   const value: HTMLElement | null = document.getElementById('recognize-value')
   const meta: HTMLElement | null = document.getElementById('recognize-meta')
 
-  window.api.onRecognizeResult((data) => {
+  window.api.onData((data) => {
     if (!value || !meta) {
       throw new Error('Renderer: value, meta render error')
     }
 
-    value.textContent = data.text
-    meta.textContent = `${FONT} · ${data.confidence}% · ${data.count} digit(s)`
+    value.textContent = (data as RecognizeResult).text
+    meta.textContent = `${FONT} · ${(data as RecognizeResult).confidence}% · ${(data as RecognizeResult).count} digit(s)`
   })
 
   window.api.onError((message) => {

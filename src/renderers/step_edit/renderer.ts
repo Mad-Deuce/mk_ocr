@@ -5,18 +5,16 @@ function init(): void {
 }
 
 async function doAThing(): Promise<void> {
-  const stepEditForm: HTMLElement | null = document.getElementById('step-edit-form')
+  window.api.onData((data) => {
+    const stepTextarea: HTMLTextAreaElement | null = document.getElementById(
+      'step-textarea'
+    ) as HTMLTextAreaElement
 
-  window.api.onConfirm((isConfirmed) => {
-    if (!stepEditForm) {
-      throw new Error('Renderer: stepEditForm render error')
+    if (!stepTextarea) {
+      throw new Error('Step Edit Renderer: stepTextarea render error')
     }
-
-    if (isConfirmed) {
-      stepEditForm.removeAttribute('hidden')
-    } else {
-      stepEditForm.setAttribute('hidden', '')
-    }
+    stepTextarea.value = data as string
+    console.log(data)
   })
 }
 

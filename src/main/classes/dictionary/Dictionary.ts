@@ -3,7 +3,7 @@ import { app } from 'electron'
 import fs from 'node:fs'
 import path from 'node:path'
 import stripBomStream from 'strip-bom-stream'
-import { StepPartType } from '../../../shared/types'
+import { StepPartType } from '../../../shared/StepPart.types'
 
 export type Dict = {
   devSingular: string

@@ -1,4 +1,4 @@
-import { StepPartType } from '../../../shared/types'
+import { StepPartType } from '../../../shared/StepPart.types'
 import Dictionary from '../dictionary/Dictionary'
 import { SpecificationRecord } from '../excel/excel.types'
 

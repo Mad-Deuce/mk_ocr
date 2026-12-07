@@ -1,4 +1,4 @@
-import { StepPartType } from '../../shared/types'
+import { StepPartType } from '../../shared/StepPart.types'
 
 function init(): void {
   window.addEventListener('DOMContentLoaded', () => {
@@ -7,20 +7,6 @@ function init(): void {
 }
 
 async function doAThing(): Promise<void> {
-  const menu: HTMLElement | null = document.getElementById('menu')
-
-  window.api.onConfirm((isConfirmed) => {
-    if (!menu) {
-      throw new Error('Renderer: menu render error')
-    }
-
-    if (isConfirmed) {
-      menu.removeAttribute('hidden')
-    } else {
-      menu.setAttribute('hidden', '')
-    }
-  })
-
   addListeners()
 }
 

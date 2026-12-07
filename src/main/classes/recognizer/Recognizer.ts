@@ -8,7 +8,7 @@ import {
   RecognizeResult,
   ScanResult,
   Template
-} from './Recognizer.types'
+} from '../../../shared/Recognizer.types'
 
 export class Recognizer implements IRecognizer {
   private templates: Map<string, Template>

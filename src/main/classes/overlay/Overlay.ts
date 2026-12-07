@@ -1,15 +1,9 @@
 import { BrowserWindow, screen } from 'electron'
-
-const Event = {
-  ocrResult: 'ocr-result',
-  ocrResultConfirm: 'ocr-result-confirm',
-  ocrError: 'ocr-error'
-}
+import { Event } from '../../../shared/Events'
 
 export interface IOverlay {
   getInstance(): BrowserWindow
-  sendRecognizeResult(result: unknown): void
-  sendResultConfirm(isConfirmed: boolean): void
+  sendData(result: unknown): void
   sendError(error: unknown): void
   placeOverlay(cursorX: number, cursorY: number): void
 }
@@ -58,18 +52,14 @@ export class Overlay implements IOverlay {
     return this.instance
   }
 
-  public sendRecognizeResult(result: unknown): void {
-    this.instance.webContents.send(Event.ocrResult, result)
-  }
-
-  public sendResultConfirm(isConfirmed: boolean): void {
-    this.instance.webContents.send(Event.ocrResultConfirm, isConfirmed)
+  public sendData(data: unknown): void {
+    this.instance.webContents.send(Event.data, data)
   }
 
   public sendError(error: unknown): void {
     if (this.instance && !this.instance.isDestroyed())
       this.instance.webContents.send(
-        Event.ocrError,
+        Event.error,
         error instanceof Error ? error.message : String(error)
       )
   }

@@ -1,15 +1,15 @@
 import { contextBridge, ipcRenderer } from 'electron'
 
 const api = {
-  onConfirm: (callback: (isConfirmed: boolean) => void) => {
-    const listener = (_event: Electron.IpcRendererEvent, data: boolean): void => {
+  onData: (callback: (stepStr: string) => void) => {
+    const listener = (_event: Electron.IpcRendererEvent, data: string): void => {
       callback(data)
     }
 
-    ipcRenderer.on('ocr-result-confirm', listener)
+    ipcRenderer.on('data', listener)
 
     return () => {
-      ipcRenderer.removeListener('ocr-result-confirm', listener)
+      ipcRenderer.removeListener('data', listener)
     }
   }
 }
