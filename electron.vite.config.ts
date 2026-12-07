@@ -3,7 +3,19 @@ import { resolve } from 'path'
 
 export default defineConfig({
   main: {},
-  preload: {},
+  preload: {
+    root: resolve(__dirname, 'src/preloads'),
+    build: {
+      rollupOptions: {
+        input: {
+          'scan.preload': resolve(__dirname, 'src/preloads/scan.preload.ts'),
+          'recognize_info.preload': resolve(__dirname, 'src/preloads/recognize_info.preload.ts'),
+          'part_control.preload': resolve(__dirname, 'src/preloads/part_control.preload.ts'),
+          'step_edit.preload': resolve(__dirname, 'src/preloads/step_edit.preload.ts')
+        }
+      }
+    }
+  },
   renderer: {
     root: resolve(__dirname, 'src/renderers'),
     build: {

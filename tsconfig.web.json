@@ -2,8 +2,7 @@
   "extends": "@electron-toolkit/tsconfig/tsconfig.web.json",
   "include": [
     "src/renderers/**/*.ts",
-    "src/preload/*.d.ts",
-    "src/main/services/excel/convert.test.ts",
+    "src/preloads/*.d.ts",
     "src/shared/**/*"
   ],
   "compilerOptions": {

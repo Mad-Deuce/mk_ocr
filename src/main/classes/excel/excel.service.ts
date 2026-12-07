@@ -1,5 +1,5 @@
 import winax from 'winax'
-import { ExcelScalar, Specification, SpecificationRecord } from '../../shared/types/excel.types'
+import { ExcelScalar, Specification, SpecificationRecord } from './excel.types'
 
 interface IExcelService {
   // getSpecificationWorksheet(): winax.Object

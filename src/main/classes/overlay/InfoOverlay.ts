@@ -1,5 +1,5 @@
 import { screen } from 'electron'
-import { SCAN_OVERLAY_HEIGHT, SCAN_OVERLAY_WIDTH } from '../../../../shared/config'
+import { SCAN_OVERLAY_HEIGHT, SCAN_OVERLAY_WIDTH } from '../../../shared/config'
 import { Overlay } from './Overlay'
 
 export class InfoOverlay extends Overlay {

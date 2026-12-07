@@ -1,31 +1,27 @@
 import { app, globalShortcut, ipcMain, screen } from 'electron'
-import path from 'node:path'
 import {
   FONT,
-  INFO_OVERLAY_HEIGHT,
-  INFO_OVERLAY_WIDTH,
   INTERVAL_MS,
-  PART_CONTROL_OVERLAY_HEIGHT,
-  PART_CONTROL_OVERLAY_WIDTH,
   RECOGNIZE_THRESHOLD,
   SCAN_OVERLAY_HEIGHT,
-  SCAN_OVERLAY_WIDTH,
-  STEP_EDIT_OVERLAY_HEIGHT,
-  STEP_EDIT_OVERLAY_WIDTH
+  SCAN_OVERLAY_WIDTH
 } from '../shared/config'
 import { StepPartType } from '../shared/types'
-import Dictionary from './services/dict/dict.service'
-import { ExcelService } from './services/excel/excel.service'
-import { Recognizer } from './services/recognize/Recognizer.service'
-import { IRecognizer, RecognizeResult } from './services/recognize/Recognizer.types'
-import { Scanner } from './services/scan/Scanner.service'
-import { IScanner } from './services/scan/Scanner.types'
-import { InstallStep } from './services/step/step'
-import { InfoOverlay } from './shared/classes/overlay/InfoOverlay'
-import { IOverlay, Overlay } from './shared/classes/overlay/Overlay'
-import { PartControlOverlay } from './shared/classes/overlay/PartControlOverlay'
-import { StepEditOverlay } from './shared/classes/overlay/StepEditOverlay'
-import { SpecificationRecord } from './shared/types/excel.types'
+import Dictionary from './classes/dictionary/Dictionary'
+import { ExcelService } from './classes/excel/excel.service'
+import { SpecificationRecord } from './classes/excel/excel.types'
+import { IOverlay } from './classes/overlay/Overlay'
+import { Recognizer } from './classes/recognizer/Recognizer'
+import { IRecognizer, RecognizeResult } from './classes/recognizer/Recognizer.types'
+import { Scanner } from './classes/scanner/Scanner'
+import { IScanner } from './classes/scanner/Scanner.types'
+import { InstallStep } from './classes/step/InstallStep'
+import {
+  initPartControlOverlay,
+  initRecognizeInfoOverlay,
+  initScanOverlay,
+  initStepEditOverlay
+} from './utils/overlay'
 
 const properties = {
   SCAN_REGION_HEIGHT: SCAN_OVERLAY_HEIGHT,
@@ -61,48 +57,6 @@ app.whenReady().then(async () => {
 
   registerGlobalShortcut()
 })
-
-async function initScanOverlay(): Promise<Overlay> {
-  const preloadPath = path.join(__dirname, '../preload/index.js')
-  const htmlPath = path.join(__dirname, '../renderer/scan/index.html')
-  const overlay = new Overlay(htmlPath, preloadPath, SCAN_OVERLAY_WIDTH, SCAN_OVERLAY_HEIGHT)
-  overlay.getInstance().hide()
-  return overlay
-}
-
-async function initRecognizeInfoOverlay(): Promise<Overlay> {
-  const preloadPath = path.join(__dirname, '../preload/index.js')
-  const htmlPath = path.join(__dirname, '../renderer/recognize_info/index.html')
-  const overlay = new InfoOverlay(htmlPath, preloadPath, INFO_OVERLAY_WIDTH, INFO_OVERLAY_HEIGHT)
-  overlay.getInstance().hide()
-  return overlay
-}
-
-async function initPartControlOverlay(): Promise<Overlay> {
-  const preloadPath = path.join(__dirname, '../preload/index.js')
-  const htmlPath = path.join(__dirname, '../renderer/part_control/index.html')
-  const overlay = new PartControlOverlay(
-    htmlPath,
-    preloadPath,
-    PART_CONTROL_OVERLAY_WIDTH,
-    PART_CONTROL_OVERLAY_HEIGHT
-  )
-  overlay.getInstance().hide()
-  return overlay
-}
-
-async function initStepEditOverlay(): Promise<Overlay> {
-  const preloadPath = path.join(__dirname, '../preload/index.js')
-  const htmlPath = path.join(__dirname, '../renderer/step_edit/index.html')
-  const overlay = new StepEditOverlay(
-    htmlPath,
-    preloadPath,
-    STEP_EDIT_OVERLAY_WIDTH,
-    STEP_EDIT_OVERLAY_HEIGHT
-  )
-  overlay.getInstance().hide()
-  return overlay
-}
 
 async function main(): Promise<void> {
   if (busy || !isActivated || !scanOverlay || scanOverlay.getInstance().isDestroyed()) return
