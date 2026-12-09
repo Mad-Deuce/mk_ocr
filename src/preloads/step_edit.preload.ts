@@ -1,8 +1,10 @@
 import { contextBridge, ipcRenderer } from 'electron'
+import { Channel } from '../shared/Events'
+import { StepPayload } from '../shared/StepView.types'
 
 const api = {
-  onData: (callback: (stepStr: string) => void) => {
-    const listener = (_event: Electron.IpcRendererEvent, data: string): void => {
+  onData: (callback: (step: StepPayload) => void) => {
+    const listener = (_event: Electron.IpcRendererEvent, data: StepPayload): void => {
       callback(data)
     }
 
@@ -11,7 +13,12 @@ const api = {
     return () => {
       ipcRenderer.removeListener('data', listener)
     }
-  }
+  },
+
+  removePartHandler: (rowNumber: number) => ipcRenderer.invoke(Channel.removePart, rowNumber),
+
+  changeQuantityHandler: (rowNumber: number, quantity: number) =>
+    ipcRenderer.invoke(Channel.changeQuantity, rowNumber, quantity)
 }
 
 contextBridge.exposeInMainWorld('api', api)

@@ -6,6 +6,8 @@ export default defineConfig({
   preload: {
     root: resolve(__dirname, 'src/preloads'),
     build: {
+      // Sandboxed preloads can't require() relative chunks, so bundle each entry standalone.
+      isolatedEntries: true,
       rollupOptions: {
         input: {
           'scan.preload': resolve(__dirname, 'src/preloads/scan.preload.ts'),

@@ -1,5 +1,5 @@
 import { BrowserWindow, screen } from 'electron'
-import { Event } from '../../../shared/Events'
+import { OutputEvent } from '../../../shared/Events'
 
 export interface IOverlay {
   getInstance(): BrowserWindow
@@ -53,13 +53,13 @@ export class Overlay implements IOverlay {
   }
 
   public sendData(data: unknown): void {
-    this.instance.webContents.send(Event.data, data)
+    this.instance.webContents.send(OutputEvent.data, data)
   }
 
   public sendError(error: unknown): void {
     if (this.instance && !this.instance.isDestroyed())
       this.instance.webContents.send(
-        Event.error,
+        OutputEvent.error,
         error instanceof Error ? error.message : String(error)
       )
   }

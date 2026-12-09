@@ -12,54 +12,38 @@
 </head>
 
 <body>
-  <div id="step-edit-form">
-    <div class="wrapper">
-      <fieldset class="fieldset">
-        <legend>Template</legend>
-        <select class="select" id="template-selector" name="template-selector">
-          <option value="install">Установить изделие</option>
-          <option value="stick">Наклеить изделие</option>
-        </select>
-      </fieldset>
-      <fieldset class="fieldset">
-        <legend>Step edit</legend>
-        <span id="step">
-          УСТАНОВИТЬ ДЕТАЛЬ ПОЗ. <button class="btn-remove-part">3</button> ( <input class="input-change-quantity"
-            type="number" value="4"> шт.), <button class="btn-remove-part">7
-          </button> ( <input class="input-change-quantity" type="number" value="4"> шт.)</span>
-        <br />
-        <span>
-          НА ДЕТАЛЬ ПОЗ. <button class="btn-remove-part">5</button> СОГЛ. ЧЕРТ,</span>
-        <br />
-        <span>
-          КРЕПИТЬ ДЕТАЛЬЮ ПОЗ.<button class="btn-remove-part">21</button> ( <input class="input-change-quantity"
-            type="number" value="4"> шт.),</span>
-        <br />
-        <span>
-          ПРОЛОЖИВ ШАЙБЫ ПОЗ.<button class="btn-remove-part">44</button> ( <input class="input-change-quantity"
-            type="number" value="4"> шт.),</span>
-        <br />
-        <span>
-          СТОПОРИТЬ СОГЛ. п.<input class="input-ref-num" type="number" value="4" style="width: 40px"> ТТ ЧЕРТ. И ТИ
-        </span>
-        <br />
-        <br />
-        <input class="checkbox-is-fixed" type="checkbox" id="checkbox-is-fixed">
-        <label for="checkbox-is-fixed">СТОПОРИТЬ</label>
-        <textarea rows="4" id="step-textarea">УСТАНОВИТЬ ДЕТАЛИ ПОЗ. 3, 7 НА ДЕТАЛЬ ПОЗ. 5 СОГЛ. ЧЕРТ, КРЕПИТЬ ДЕТАЛЬЮ ПОЗ. 21, ПРОЛОЖИВ ШАЙБЫ ПОЗ. 44, СТОПОРИТЬ СОГЛ. П.3 ТТ ЧЕРТ. И ТИ
-    </textarea>
-      </fieldset>
-      <fieldset class="fieldset">
-        <legend>Step control</legend>
-
-        <div class="grid">
-          <button class="btn btn-menu" id="btn-save-step">Save</button>
-          <button class="btn btn-menu" id="btn-copy-step">Copy</button>
-          <div></div>
-          <button class="btn btn-menu" id="btn-copy-step" disabled>New</button>
+  <div class="wrapper" id="step-edit-form">
+    <fieldset class="fieldset">
+      <legend>Template</legend>
+      <select class="select" id="template-selector" name="template-selector">
+        <option value="install">Установить изделие</option>
+        <option value="stick">Наклеить изделие</option>
+      </select>
+    </fieldset>
+    <fieldset class="fieldset">
+      <legend>Step edit</legend>
+      <div class="step-edit">
+        <!-- Filled by renderer.ts (renderStep) from the StepView sent by main -->
+        <div class="step" id="step"></div>
+        <div>
+          <input class="checkbox-is-fixed" type="checkbox" id="checkbox-is-fixed">
+          <label for="checkbox-is-fixed">СТОПОРИТЬ</label>
         </div>
-      </fieldset>
-    </div>
+        <div>
+          <textarea rows="4" id="step-textarea"></textarea>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset class="fieldset">
+      <legend>Step control</legend>
+
+      <div class="grid">
+        <button class="btn btn-menu" id="btn-save-step">Save</button>
+        <button class="btn btn-menu" id="btn-copy-step">Copy</button>
+        <div></div>
+        <button class="btn btn-menu" id="btn-new-step" disabled>New</button>
+      </div>
+    </fieldset>
   </div>
 
   <script type="module" src="./renderer.ts"></script>

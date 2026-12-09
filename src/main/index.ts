@@ -6,6 +6,7 @@ import {
   SCAN_OVERLAY_HEIGHT,
   SCAN_OVERLAY_WIDTH
 } from '../shared/config'
+import { Channel } from '../shared/Events'
 import { IRecognizer, RecognizeResult } from '../shared/Recognizer.types'
 import { StepPartType } from '../shared/StepPart.types'
 import Dictionary from './classes/dictionary/Dictionary'
@@ -157,10 +158,29 @@ ipcMain.handle('get-properties', () => {
   return properties
 })
 
-ipcMain.handle('add-part-handler', async (_, type: StepPartType) => {
-  if (step && specificationRecord) {
-    step.addPart(specificationRecord, type)
+ipcMain.handle(Channel.addPart, async (_, type: StepPartType) => {
+  if (!step || !specificationRecord) {
+    return 'Step or Specification Record are undefined'
   }
-  stepEditOverlay.sendData(step.toString())
-  return `Result from main process: ${step.toString()}`
+  step.addPart(specificationRecord, type)
+  stepEditOverlay.sendData(step.toPayload())
+  return `Result from main process: Channel=${Channel.addPart} - ${step.toString()}`
+})
+
+ipcMain.handle(Channel.removePart, async (_, rowNumber: number) => {
+  // Removing works on the current step only; it doesn't need a scanned record.
+  step.removePartByRowNumber(Number(rowNumber))
+  stepEditOverlay.sendData(step.toPayload())
+  return `Result from main process: Channel=${Channel.removePart}- rowNumber:${rowNumber} - ${step.toString()}`
+})
+
+ipcMain.handle(Channel.changeQuantity, async (_, rowNumber: number, quantity: number) => {
+  const value = Number(quantity)
+  if (!Number.isFinite(value) || value < 0) {
+    return `Invalid quantity: ${quantity}`
+  }
+  step.setUsedQuantityByRowNumber(value, Number(rowNumber))
+  // No sendData here: the step text has no quantities, and redrawing would
+  // drop focus from the next input the user tabbed into.
+  return `Result from main process: Channel=${Channel.changeQuantity} - rowNumber:${rowNumber} quantity:${value}`
 })
