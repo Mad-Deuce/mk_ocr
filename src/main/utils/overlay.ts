@@ -19,6 +19,8 @@ export async function initScanOverlay(): Promise<Overlay> {
   const htmlPath = path.join(__dirname, '../renderer/scan/index.html')
   const overlay = new Overlay(htmlPath, preloadPath, SCAN_OVERLAY_WIDTH, SCAN_OVERLAY_HEIGHT)
   overlay.getInstance().hide()
+  overlay.getInstance().webContents.closeDevTools()
+
   return overlay
 }
 
@@ -27,6 +29,8 @@ export async function initRecognizeInfoOverlay(): Promise<Overlay> {
   const htmlPath = path.join(__dirname, '../renderer/recognize_info/index.html')
   const overlay = new InfoOverlay(htmlPath, preloadPath, INFO_OVERLAY_WIDTH, INFO_OVERLAY_HEIGHT)
   overlay.getInstance().hide()
+  overlay.getInstance().webContents.closeDevTools()
+
   return overlay
 }
 
@@ -40,6 +44,8 @@ export async function initPartControlOverlay(): Promise<Overlay> {
     PART_CONTROL_OVERLAY_HEIGHT
   )
   overlay.getInstance().hide()
+  overlay.getInstance().webContents.closeDevTools()
+
   return overlay
 }
 

@@ -3,7 +3,7 @@ import { OutputEvent } from '../../../shared/Events'
 
 export interface IOverlay {
   getInstance(): BrowserWindow
-  sendData(result: unknown): void
+  sendData(payload: unknown): void
   sendError(error: unknown): void
   placeOverlay(cursorX: number, cursorY: number): void
 }
