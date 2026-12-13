@@ -5,7 +5,7 @@ declare global {
     electron: ElectronAPI
 
     api: {
-      onData(callback: (data: unknown) => void): () => void
+      onData(callback: (payload: unknown) => void): () => void
       onError(callback: (message: unknown) => void): () => void
 
       addPartHandler: (type: StepPartType) => Promise<string>

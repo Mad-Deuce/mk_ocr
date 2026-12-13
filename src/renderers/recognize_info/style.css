@@ -20,6 +20,7 @@ body {
   border-radius: 8px;
   height: 100%;
   background: rgba(20, 22, 26, 0.9);
+  line-height: 1rem;
 }
 
 .value {
@@ -31,9 +32,14 @@ body {
   text-overflow: ellipsis;
   color: blanchedalmond;
 }
+.designation {
+  font-size: 0.8rem;
+  color: blanchedalmond;
+  white-space: nowrap;
+
+}
 .meta {
   font-size: 0.8rem;
-  line-height: 12px;
   color: blanchedalmond;
   white-space: nowrap;
 }

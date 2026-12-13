@@ -7,11 +7,11 @@ import {
   SCAN_OVERLAY_WIDTH
 } from '../shared/config'
 import { Channel } from '../shared/Events'
+import { SpecificationRecord } from '../shared/Excel.types'
 import { IRecognizer, RecognizeResult } from '../shared/Recognizer.types'
 import { StepPartType } from '../shared/StepPart.types'
 import Dictionary from './classes/dictionary/Dictionary'
 import { ExcelService } from './classes/excel/excel.service'
-import { SpecificationRecord } from './classes/excel/excel.types'
 import { IOverlay } from './classes/overlay/Overlay'
 import { Recognizer } from './classes/recognizer/Recognizer'
 import { Scanner } from './classes/scanner/Scanner'
@@ -78,12 +78,8 @@ async function main(): Promise<void> {
     specificationRecord = ExcelService.findRecordByPosition(recognizeResult.text)
 
     recognizeInfoOverlay.sendData({
-      text: specificationRecord
-        ? `${recognizeResult.displayText}-${specificationRecord.name}`
-        : recognizeResult.displayText,
-      confidence: Math.round(recognizeResult.confidence * 100),
-      count: recognizeResult.count,
-      threshold: recognizeResult.threshold
+      recognizeResult,
+      specificationRecord
     })
   } catch (error) {
     recognizeInfoOverlay.sendError(error)

@@ -1,16 +1,29 @@
 import { contextBridge, ipcRenderer } from 'electron'
+import { OutputEvent } from '../shared/Events'
+import { SpecificationRecord } from '../shared/Excel.types'
 import { RecognizeResult } from '../shared/Recognizer.types'
 
 const api = {
-  onData: (callback: (data: RecognizeResult) => void) => {
-    const listener = (_event: Electron.IpcRendererEvent, data: RecognizeResult): void => {
-      callback(data)
+  onData: (
+    callback: (payload: {
+      recognizeResult: RecognizeResult
+      specificationRecord: SpecificationRecord
+    }) => void
+  ) => {
+    const listener = (
+      _event: Electron.IpcRendererEvent,
+      payload: {
+        recognizeResult: RecognizeResult
+        specificationRecord: SpecificationRecord
+      }
+    ): void => {
+      callback(payload)
     }
 
-    ipcRenderer.on('data', listener)
+    ipcRenderer.on(OutputEvent.data, listener)
 
     return () => {
-      ipcRenderer.removeListener('data', listener)
+      ipcRenderer.removeListener(OutputEvent.data, listener)
     }
   },
 
@@ -19,10 +32,10 @@ const api = {
       callback(message)
     }
 
-    ipcRenderer.on('error', listener)
+    ipcRenderer.on(OutputEvent.error, listener)
 
     return () => {
-      ipcRenderer.removeListener('error', listener)
+      ipcRenderer.removeListener(OutputEvent.error, listener)
     }
   }
 }

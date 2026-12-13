@@ -1,7 +1,7 @@
+import { SpecificationRecord } from '../../../shared/Excel.types'
 import { StepPartType } from '../../../shared/StepPart.types'
-import Dictionary from '../dictionary/Dictionary'
-import { SpecificationRecord } from '../excel/excel.types'
 import { StepPayload, StepSegment, StepView } from '../../../shared/StepView.types'
+import Dictionary from '../dictionary/Dictionary'
 
 type StepPartMap = {
   [StepPartType.Dev]: 'devs'
