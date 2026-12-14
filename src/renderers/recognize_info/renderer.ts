@@ -9,26 +9,34 @@ function init(): void {
 }
 
 async function doAThing(): Promise<void> {
-  const nameElement: HTMLElement | null = document.getElementById('recognize-value')
+  const positionElement: HTMLElement | null = document.getElementById('recognize-value')
+  const nameElement: HTMLElement | null = document.getElementById('recognize-name')
   const designationElement: HTMLElement | null = document.getElementById('recognize-designation')
   const metaElement: HTMLElement | null = document.getElementById('recognize-meta')
+  const copyBtn: HTMLElement | null = document.getElementById('btn-copy')
+
+  if (!positionElement || !nameElement || !metaElement || !designationElement) {
+    throw new Error('Renderer: value, meta, designationElement render error')
+  }
 
   window.api.onData((payload) => {
-    if (!nameElement || !metaElement || !designationElement) {
-      throw new Error('Renderer: value, meta, designationElement render error')
-    }
-
     const p = payload as {
       recognizeResult: RecognizeResult
       specificationRecord: SpecificationRecord
     }
 
-    nameElement.textContent = p.specificationRecord
-      ? `${p.recognizeResult.displayText}-${p.specificationRecord.name}`
+    positionElement.textContent = p.specificationRecord
+      ? `${p.recognizeResult.displayText}-`
       : p.recognizeResult.displayText
-    designationElement.textContent = p.specificationRecord.designation
+
+    nameElement.textContent = p.specificationRecord
+      ? `${p.specificationRecord.name}`
+      : p.recognizeResult.displayText
+
+    designationElement.textContent = p.specificationRecord?.designation
       ? `${p.specificationRecord.designation}`
       : '-'
+
     metaElement.textContent = `${FONT} · ${Math.round(p.recognizeResult.confidence * 100)}% · ${p.recognizeResult.count} digit(s)`
   })
 
@@ -40,6 +48,20 @@ async function doAThing(): Promise<void> {
     if (metaElement) {
       metaElement.textContent = String(message).slice(0, 48)
     }
+  })
+
+  copyBtn?.addEventListener('click', async () => {
+    const type = 'text/plain'
+    const content =
+      designationElement.textContent != '-'
+        ? designationElement.textContent
+        : nameElement.textContent
+    const clipboardItemData = {
+      [type]: content
+    }
+    const clipboardItem = new ClipboardItem(clipboardItemData)
+    await navigator.clipboard.write([clipboardItem])
+    console.log('copied to clipboard')
   })
 }
 
