@@ -40,44 +40,42 @@ jobs:
         shell: pwsh
         run: ./build.ps1
 
-      # Копируем EXE в release
-      - name: Prepare release
+      # Публикуем EXE только при Push в main
+      - name: Publish GitHub Release
         if: github.event_name == 'push'
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          New-Item -ItemType Directory -Force -Path release | Out-Null
+          $package = Get-Content package.json -Raw | ConvertFrom-Json
+          $tag = "v$($package.version)"
 
           $files = Get-ChildItem -Path dist -Filter *.exe -File
 
           if ($files.Count -eq 0) {
-            throw "No EXE files found in dist!"
+            throw "No EXE files found!"
           }
 
-          Get-ChildItem release -Filter *.exe -File |
-            Remove-Item -Force
+          # Проверяем существование релиза
+          gh release view $tag 2>$null
 
-          foreach ($file in $files) {
-            Copy-Item $file.FullName -Destination release/
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag `
+              --title "Fast Template OCR $tag" `
+              --notes "Automated Windows build."
+
+            if ($LASTEXITCODE -ne 0) {
+              throw "Failed to create GitHub Release"
+            }
           }
 
-      # Сохраняем EXE в GitHub
-      - name: Commit and push EXE
-        if: github.event_name == 'push'
-        shell: pwsh
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Загружаем EXE
+          $paths = @($files | ForEach-Object { $_.FullName })
 
-          git add release/
+          gh release upload $tag $paths --clobber
 
-          git diff --cached --quiet
-
-          if ($LASTEXITCODE -eq 1) {
-            git commit -m "Update Windows build [skip ci]"
-            git push
+          if ($LASTEXITCODE -ne 0) {
+            throw "Failed to upload release files"
           }
-          elseif ($LASTEXITCODE -ne 0) {
-            throw "Failed to check git changes"
-          }
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+          Write-Host "Release $tag published successfully!"
