@@ -88,6 +88,15 @@ export class InstallStep implements IInstallStep {
   }
 
   public toString = (): string => {
+    if (
+      this.devs.size == 0 &&
+      this.places.size == 0 &&
+      this.fasteners.size == 0 &&
+      this.washers.size == 0
+    ) {
+      return ''
+    }
+
     const ACTION = 'УСТАНОВИТЬ'
     const ACTION_POSTFIX = 'СОГЛ. ЧЕРТ.'
     let actionStr: string = `${ACTION} ${this.partsToStr(this.devs, StepPartType.Dev)}`
@@ -132,6 +141,14 @@ export class InstallStep implements IInstallStep {
   // Same wording as toString(), but as segments the renderer turns into buttons/inputs.
   public toView = (): StepView => {
     const lines: StepView = []
+    if (
+      this.devs.size == 0 &&
+      this.places.size == 0 &&
+      this.fasteners.size == 0 &&
+      this.washers.size == 0
+    ) {
+      return lines
+    }
 
     const installLine: StepSegment[] = [
       this.text('УСТАНОВИТЬ '),

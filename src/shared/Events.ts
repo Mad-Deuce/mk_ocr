@@ -4,7 +4,8 @@ export const OutputEvent = {
 }
 
 export const Channel = {
-  removePart: 'removePart',
-  addPart: 'addPart',
-  changeQuantity: 'changeQuantity'
+  removePart: 'remove-part',
+  addPart: 'add-part',
+  changeQuantity: 'change-quantity',
+  changeFixation: 'change-fixation'
 }

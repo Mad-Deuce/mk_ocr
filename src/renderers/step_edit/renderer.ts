@@ -1,3 +1,4 @@
+import { Channel } from '../../shared/Events'
 import { StepPayload, StepSegment, StepView } from '../../shared/StepView.types'
 
 function init(): void {
@@ -52,7 +53,7 @@ function renderSegment(segment: StepSegment): (Node | string)[] {
 
       const button = document.createElement('button')
       button.className = 'btn-remove-part'
-      button.dataset.eventType = 'remove-part'
+      button.dataset.eventType = Channel.removePart
       button.dataset.rowNumber = String(rowNumber)
       button.textContent = position
 
@@ -63,7 +64,7 @@ function renderSegment(segment: StepSegment): (Node | string)[] {
       const input = document.createElement('input')
       input.className = 'input-change-quantity'
       input.type = 'number'
-      input.dataset.eventType = 'change-quantity'
+      input.dataset.eventType = Channel.changeQuantity
       input.dataset.rowNumber = String(rowNumber)
       input.value = usedQuantity === null ? '' : String(usedQuantity)
 
@@ -74,7 +75,7 @@ function renderSegment(segment: StepSegment): (Node | string)[] {
       const input = document.createElement('input')
       input.className = 'input-ref-num'
       input.type = 'number'
-      input.dataset.eventType = 'change-fixation'
+      input.dataset.eventType = Channel.changeFixation
       input.value = String(segment.value)
       return [input]
     }
@@ -86,15 +87,9 @@ function addListeners(): void {
   type DataSet = { eventType: string; rowNumber: number }
 
   stepEditForm?.addEventListener('click', async (event: PointerEvent) => {
-    // const result = await window.api.addPartHandler(StepPartType.Dev)
     const target = event.target as HTMLElement
     const dataSet = target.dataset as unknown as DataSet
-    if (dataSet.eventType == 'remove-part') {
-      console.log('target: ', target)
-      console.log('dataset: ', dataSet)
-      console.log('dataset-eventType: ', dataSet.eventType)
-      console.log('dataset-rowNumber: ', dataSet.rowNumber)
-      console.log('event: ', event)
+    if (dataSet.eventType == Channel.removePart) {
       // dataset values are strings; the step's maps are keyed by number
       const result = await window.api.removePartHandler(Number(dataSet.rowNumber))
       console.log('result: ', result)
@@ -105,7 +100,7 @@ function addListeners(): void {
     // const result = await window.api.addPartHandler(StepPartType.Dev)
     const target = event.target as HTMLElement
     const dataSet = target.dataset as unknown as DataSet
-    if (dataSet.eventType == 'change-quantity') {
+    if (dataSet.eventType == Channel.changeQuantity) {
       const input = target as HTMLInputElement
       const quantity = input.valueAsNumber
       // Empty or non-numeric input gives NaN; leave the stored quantity unchanged.

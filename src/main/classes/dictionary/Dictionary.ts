@@ -37,28 +37,38 @@ class Dictionary {
 
   static getValue = (key: string, stepPartType: StepPartType, isPlural: boolean): string => {
     const dictRecord = this.dict.get(key.toUpperCase())
+    let result: string
 
     if (!dictRecord) {
       return key
     }
+
     switch (stepPartType) {
       case StepPartType.Dev:
-        return isPlural ? dictRecord.devPlural : dictRecord.devSingular
+        result = isPlural ? dictRecord.devPlural : dictRecord.devSingular
+        break
 
       case StepPartType.Place:
-        return isPlural ? dictRecord.placePlural : dictRecord.placeSingular
+        result = isPlural ? dictRecord.placePlural : dictRecord.placeSingular
+        break
 
       case StepPartType.Fastener:
-        return isPlural ? dictRecord.fastenerPlural : dictRecord.fastenerSingular
+        result = isPlural ? dictRecord.fastenerPlural : dictRecord.fastenerSingular
+        break
 
       case StepPartType.Washer:
-        return isPlural
+        result = isPlural
           ? (dictRecord.washerPlural ?? dictRecord.devPlural)
           : (dictRecord.washerSingular ?? dictRecord.devSingular)
+        break
 
       default:
-        return key
+        result = key
     }
+    if (result == '') {
+      result = key
+    }
+    return result
   }
 
   static get(key: string): Dict | undefined {
