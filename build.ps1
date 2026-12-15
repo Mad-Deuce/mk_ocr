@@ -1,9 +1,9 @@
 
 $ErrorActionPreference = "Stop"
 
-Write-Host "Starting build..."
+Write-Host "Starting Electron Windows build..."
 
-npm run build:portable
+pnpm run build:win
 
 if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
