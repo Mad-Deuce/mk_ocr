@@ -29,5 +29,5 @@ jobs:
         run: npm ci
 
       - name: Run build script
-        shell: bash
-        run: ./build.sh
+        shell: pwsh
+        run: ./build.ps1
