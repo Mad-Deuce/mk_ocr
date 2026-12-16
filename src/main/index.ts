@@ -180,3 +180,8 @@ ipcMain.handle(Channel.changeQuantity, async (_, rowNumber: number, quantity: nu
   // drop focus from the next input the user tabbed into.
   return `Result from main process: Channel=${Channel.changeQuantity} - rowNumber:${rowNumber} quantity:${value}`
 })
+
+ipcMain.handle(Channel.copyStep, async () => {
+  await step.copyToClipboard()
+  return `Result from main process: Channel=${Channel.copyStep} - copied to clipboard`
+})

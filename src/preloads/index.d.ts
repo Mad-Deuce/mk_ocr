@@ -11,7 +11,7 @@ declare global {
       addPartHandler: (type: StepPartType) => Promise<string>
       removePartHandler: (rowNumber: number) => Promise<string>
       changeQuantityHandler: (rowNumber: number, quantity: number) => Promise<string>
-      onStepUpdate(callback: (data: string) => void): () => void
+      copyStepHandler: () => Promise<string>
     }
   }
 }

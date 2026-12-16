@@ -1,3 +1,4 @@
+import { clipboard } from 'electron'
 import { SpecificationRecord } from '../../../shared/Excel.types'
 import { StepPartType } from '../../../shared/StepPart.types'
 import { StepPayload, StepSegment, StepView } from '../../../shared/StepView.types'
@@ -32,6 +33,11 @@ export class InstallStep implements IInstallStep {
     this.washers = new Map()
     this.isFixationUsed = false
     this.fixationInfo = 0
+  }
+
+  public copyToClipboard = async (): Promise<void> => {
+    clipboard.writeText(this.toString())
+    console.log('copied to clipboard')
   }
 
   public addPart = (part: SpecificationRecord, type: StepPartType = StepPartType.Dev): void => {
@@ -224,14 +230,14 @@ export class InstallStep implements IInstallStep {
         if (i > 0) {
           segments.push(this.text(', '))
         }
-        const quantity = Number(record.usedQuantity)
+        const usedQuantity: number = Number(record.usedQuantity) ? Number(record.usedQuantity) : 0
         segments.push({
           kind: 'part',
           withQuantity,
           part: {
             rowNumber: record.rowNumber,
             position: String(record.position ?? ''),
-            usedQuantity: record.usedQuantity === null || Number.isNaN(quantity) ? null : quantity
+            usedQuantity: Number(record.totalQuantity) - usedQuantity
           }
         })
       })

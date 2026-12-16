@@ -18,7 +18,9 @@ const api = {
   removePartHandler: (rowNumber: number) => ipcRenderer.invoke(Channel.removePart, rowNumber),
 
   changeQuantityHandler: (rowNumber: number, quantity: number) =>
-    ipcRenderer.invoke(Channel.changeQuantity, rowNumber, quantity)
+    ipcRenderer.invoke(Channel.changeQuantity, rowNumber, quantity),
+
+  copyStepHandler: () => ipcRenderer.invoke(Channel.copyStep)
 }
 
 contextBridge.exposeInMainWorld('api', api)

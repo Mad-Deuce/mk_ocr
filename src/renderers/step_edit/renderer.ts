@@ -111,6 +111,22 @@ function addListeners(): void {
       console.log('result: ', result)
     }
   })
+
+  const stepSaveBtn: HTMLElement | null = document.getElementById('btn-save-step')
+  const stepCopyBtn: HTMLElement | null = document.getElementById('btn-copy-step')
+  const stepNewBtn: HTMLElement | null = document.getElementById('btn-new-step')
+
+  stepSaveBtn?.addEventListener('click', () => {
+    console.log('renderer: stepSaveBtn click', Channel.saveStep)
+  })
+  stepCopyBtn?.addEventListener('click', async () => {
+    console.log('renderer: stepCopyBtn click', Channel.copyStep)
+    const result = await window.api.copyStepHandler()
+    console.log('result: ', result)
+  })
+  stepNewBtn?.addEventListener('click', () => {
+    console.log('renderer: stepNewBtn click', Channel.newStep)
+  })
 }
 
 init()
